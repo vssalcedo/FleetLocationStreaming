@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Location Tracker</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="flex h-screen">
+        
+        <!-- Panel (20% width) -->
+        <div class="w-1/5 h-full bg-gray-100 p-4 flex flex-col">
+            <h2 class="text-xl font-bold mb-4">Driver Tracker</h2>
+            
+            <div class="mb-4">
+                <label for="driverId" class="block text-sm font-medium text-gray-700 mb-2">
+                    Driver ID
+                </label>
+                <input 
+                    type="text" 
+                    id="driverId" 
+                    placeholder="Enter driver ID"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+            </div>
+            
+            <button 
+                id="streamBtn"
+                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md transition-colors mb-4"
+            >
+                Stream driver
+            </button>
+            
+            <div class="mt-4">
+                <h3 class="text-sm font-medium text-gray-700 mb-2">Active Drivers:</h3>
+                <div id="activeDrivers" class="space-y-2">
+                    <p class="text-sm text-gray-500">No drivers streaming</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container (80% width) -->
+        <div class="w-4/5 h-full">
+            <div id="map"></div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
